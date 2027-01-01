@@ -1,0 +1,292 @@
+{
+  "tag": "check3-ember",
+  "avg": [
+    {
+      "name": "jade1",
+      "deaths": 13,
+      "crystals": 1.3,
+      "coins": 23.2,
+      "landPts": 6441.7,
+      "at40": 3113.2,
+      "at80": 6197,
+      "score": 9395,
+      "bonus": 1745.8,
+      "kills": 34.5,
+      "win": 3
+    },
+    {
+      "name": "ember3",
+      "deaths": 28.2,
+      "crystals": 2.3,
+      "coins": 17.2,
+      "landPts": 7478.2,
+      "at40": 2513.5,
+      "at80": 6100.7,
+      "score": 9574,
+      "bonus": 1535.8,
+      "kills": 16,
+      "win": 3
+    },
+    {
+      "name": "iris1",
+      "deaths": 28,
+      "crystals": 2.2,
+      "coins": 14.3,
+      "landPts": 5041,
+      "at40": 2427.3,
+      "at80": 4539.8,
+      "score": 7016,
+      "bonus": 1321.7,
+      "kills": 18.7,
+      "win": 0
+    }
+  ],
+  "rows": [
+    [
+      {
+        "name": "jade1",
+        "deaths": 17,
+        "crystals": 2,
+        "coins": 23,
+        "landPts": 7140,
+        "at40": 3622,
+        "at80": 6841,
+        "score": 9940,
+        "bonus": 1855,
+        "kills": 27,
+        "win": 1
+      },
+      {
+        "name": "ember3",
+        "deaths": 28,
+        "crystals": 2,
+        "coins": 18,
+        "landPts": 6895,
+        "at40": 2175,
+        "at80": 5516,
+        "score": 9160,
+        "bonus": 1530,
+        "kills": 21,
+        "win": 0
+      },
+      {
+        "name": "iris1",
+        "deaths": 24,
+        "crystals": 2,
+        "coins": 13,
+        "landPts": 5020,
+        "at40": 2326,
+        "at80": 4468,
+        "score": 6960,
+        "bonus": 1205,
+        "kills": 21,
+        "win": 0
+      }
+    ],
+    [
+      {
+        "name": "jade1",
+        "deaths": 12,
+        "crystals": 0,
+        "coins": 25,
+        "landPts": 6209,
+        "at40": 2826,
+        "at80": 5980,
+        "score": 9269,
+        "bonus": 1625,
+        "kills": 41,
+        "win": 0
+      },
+      {
+        "name": "iris1",
+        "deaths": 33,
+        "crystals": 1,
+        "coins": 13,
+        "landPts": 4576,
+        "at40": 2013,
+        "at80": 4051,
+        "score": 6371,
+        "bonus": 1025,
+        "kills": 22,
+        "win": 0
+      },
+      {
+        "name": "ember3",
+        "deaths": 32,
+        "crystals": 5,
+        "coins": 16,
+        "landPts": 8246,
+        "at40": 3133,
+        "at80": 7180,
+        "score": 10676,
+        "bonus": 1940,
+        "kills": 14,
+        "win": 1
+      }
+    ],
+    [
+      {
+        "name": "ember3",
+        "deaths": 23,
+        "crystals": 1,
+        "coins": 21,
+        "landPts": 8480,
+        "at40": 3142,
+        "at80": 7481,
+        "score": 10655,
+        "bonus": 1545,
+        "kills": 18,
+        "win": 1
+      },
+      {
+        "name": "jade1",
+        "deaths": 15,
+        "crystals": 0,
+        "coins": 19,
+        "landPts": 5600,
+        "at40": 2272,
+        "at80": 4674,
+        "score": 7815,
+        "bonus": 1235,
+        "kills": 28,
+        "win": 0
+      },
+      {
+        "name": "iris1",
+        "deaths": 24,
+        "crystals": 4,
+        "coins": 16,
+        "landPts": 4688,
+        "at40": 2299,
+        "at80": 3960,
+        "score": 7008,
+        "bonus": 1760,
+        "kills": 16,
+        "win": 0
+      }
+    ],
+    [
+      {
+        "name": "ember3",
+        "deaths": 27,
+        "crystals": 2,
+        "coins": 16,
+        "landPts": 6621,
+        "at40": 2022,
+        "at80": 4761,
+        "score": 8476,
+        "bonus": 1400,
+        "kills": 13,
+        "win": 0
+      },
+      {
+        "name": "iris1",
+        "deaths": 25,
+        "crystals": 3,
+        "coins": 19,
+        "landPts": 5441,
+        "at40": 2827,
+        "at80": 5597,
+        "score": 7846,
+        "bonus": 1775,
+        "kills": 18,
+        "win": 0
+      },
+      {
+        "name": "jade1",
+        "deaths": 11,
+        "crystals": 1,
+        "coins": 21,
+        "landPts": 6960,
+        "at40": 3079,
+        "at80": 6449,
+        "score": 9625,
+        "bonus": 1545,
+        "kills": 32,
+        "win": 1
+      }
+    ],
+    [
+      {
+        "name": "iris1",
+        "deaths": 31,
+        "crystals": 0,
+        "coins": 13,
+        "landPts": 5304,
+        "at40": 2608,
+        "at80": 4018,
+        "score": 6639,
+        "bonus": 845,
+        "kills": 14,
+        "win": 0
+      },
+      {
+        "name": "jade1",
+        "deaths": 12,
+        "crystals": 3,
+        "coins": 23,
+        "landPts": 5295,
+        "at40": 3224,
+        "at80": 6122,
+        "score": 8835,
+        "bonus": 2035,
+        "kills": 43,
+        "win": 0
+      },
+      {
+        "name": "ember3",
+        "deaths": 29,
+        "crystals": 3,
+        "coins": 18,
+        "landPts": 8219,
+        "at40": 2428,
+        "at80": 6768,
+        "score": 10454,
+        "bonus": 1710,
+        "kills": 15,
+        "win": 1
+      }
+    ],
+    [
+      {
+        "name": "iris1",
+        "deaths": 31,
+        "crystals": 3,
+        "coins": 12,
+        "landPts": 5217,
+        "at40": 2491,
+        "at80": 5145,
+        "score": 7272,
+        "bonus": 1320,
+        "kills": 21,
+        "win": 0
+      },
+      {
+        "name": "ember3",
+        "deaths": 30,
+        "crystals": 1,
+        "coins": 14,
+        "landPts": 6408,
+        "at40": 2181,
+        "at80": 4898,
+        "score": 8023,
+        "bonus": 1090,
+        "kills": 15,
+        "win": 0
+      },
+      {
+        "name": "jade1",
+        "deaths": 11,
+        "crystals": 2,
+        "coins": 28,
+        "landPts": 7446,
+        "at40": 3656,
+        "at80": 7116,
+        "score": 10886,
+        "bonus": 2180,
+        "kills": 36,
+        "win": 1
+      }
+    ]
+  ]
+}

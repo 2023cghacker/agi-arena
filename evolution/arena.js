@@ -39,10 +39,11 @@ function analyze(replay){
 }
 async function round(tag,names){
   const rows=[]
+  const frozen=load(names)
   for(const seat of seats){
     const order=[...seat].map(i=>names[i])
     const file=root+'/'+tag+'-'+seat+'.json'
-    const src=load(order)
+    const src=[...seat].map(i=>frozen[i])
     const snapshot={...meta,names:order,hashes:src.map(hash)}
     if(!existsSync(file)){
       const replay={...snapshot,...await match(src)}
@@ -55,6 +56,7 @@ async function round(tag,names){
     rows.push(row)
     console.log(tag,seat,row.map(t=>t.name+'='+t.score).join(' '))
   }
+  assert.deepEqual(load(names).map(hash),frozen.map(hash),'Source changed during tournament')
   const avg=names.map(name=>{
     const group=rows.flat().filter(x=>x.name===name)
     const out={name}
@@ -68,7 +70,7 @@ async function round(tag,names){
   writeFileSync(root+'/'+tag+'.json',JSON.stringify(sum,null,2)+'\n')
   console.log(JSON.stringify(avg))
 }
-if(run.startsWith('v'))await round(run,ids.map(t=>t+run[1]))
+if(/^v[1-9]$/.test(run))await round(run,ids.map(t=>t+run[1]))
 if(run.startsWith('check'))for(const i of ids)await round(run+'-'+i,ids.map(t=>t+(t===i?run.at(-1):'1')))
 if(run==='verify'){
   const {readdirSync}=await import('node:fs')

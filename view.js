@@ -161,15 +161,18 @@ function loadMatch(result,agents){
   cursor=0;playing=true;update();draw()
 }
 function launch(agents){
+  $('games').disabled=true
   $('run').disabled=true;$('edit').disabled=true;$('problem').textContent='裁判结算中…'
   const url=URL.createObjectURL(new Blob([config.worker],{type:'text/javascript'}))
   const worker=new Worker(url)
   const timeout=setTimeout(()=>done({error:'比赛超时，请简化策略'}),15000)
   function done({error,result}){
     worker.terminate();clearTimeout(timeout);URL.revokeObjectURL(url)
+    $('games').disabled=false
     $('run').disabled=false;$('edit').disabled=false
     $('error').textContent='';$('problem').textContent=''
     if(error){$($('editor').open?'problem':'error').textContent=error;return}
+    $('games').value=''
     $('editor').close();loadMatch(result,agents)
   }
   worker.onmessage=e=>done(e.data)
@@ -254,4 +257,20 @@ function loop(now){
   }
   last=now;requestAnimationFrame(loop)
 }
-launch(players);requestAnimationFrame(loop)
+const teamName=id=>({jade:'青岚',ember:'余烬',iris:'鸢尾'})[id.slice(0,-1)]
+const samples=players
+for(const [key,g] of Object.entries(config.games)){
+  const label='第 '+key[1]+' 代 · '+g.names.map(teamName).join(' / ')
+  $('games').add(new Option(label,key))
+}
+$('games').onchange=()=>{
+  const game=config.games[$('games').value]
+  if(!game){launch(samples);return}
+  loadMatch(game,game.names.map(id=>({name:teamName(id),code:config.entries[id]})))
+}
+const first='v3-012'
+if(config.games[first]){
+  $('games').value=first
+  $('games').onchange()
+}else launch(players)
+requestAnimationFrame(loop)
