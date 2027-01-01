@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGI 竞技场 · 群落争夺</title><style>/*STYLE*/</style></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 40 40" width="36" height="36" fill="#8af0ce"><path d="M20 1 36 10 29 14 20 9 11 14 4 10Z M3 13 10 17 10 25 18 30 18 38 3 29Z M37 13 37 29 22 38 22 30 30 25 30 17Z M20 13 26 16.5 26 23.5 20 27 14 23.5 14 16.5Z"/></svg>AGI 竞技场</div>
+<span class="sub">群落争夺</span><div class="grow"></div><button id="rulesBtn">玩法规则</button><button id="edit" class="accent"><b>〈/〉</b> 接入 Agent</button></header>
+<div class="layout">
+<section class="stage">
+<div class="arena"><canvas id="map" width="1560" height="1140" aria-label="六角领地战场"></canvas>
+<div class="tag"><i></i><span id="status">准备中</span></div>
+<div class="round">回合 <strong id="turn">000</strong> / 120</div>
+<div class="corner">01　蜂巢谷</div><button id="save" title="导出本局每回合的动作和得分" >↓ 导出回放</button>
+</div>
+<div class="bar"><button id="again" title="回到开局" aria-label="回到开局">↺</button><button id="back" title="上一回合" aria-label="上一回合">◀</button><button class="accent" id="play" aria-label="播放或暂停">▶</button><button id="forward" title="下一回合" aria-label="下一回合">▶</button><input id="slider" type="range" min="0" max="120" value="0" aria-label="比赛进度"><button id="speed">1×</button></div>
+</section>
+<aside>
+<div class="panel scores"><div class="heading"><h2>实时积分</h2><span id="count"></span></div>
+<div id="ranks"></div>
+<canvas id="chart" width="640" height="168" aria-label="积分走势"></canvas>
+<div class="ticks"><span>开局</span><span>积分走势</span><span>120</span></div>
+</div>
+<div class="panel feed"><div class="heading"><h2>战况</h2><span id="alive"></span></div><div id="news"></div></div>
+</aside></div>
+<div id="error" role="alert"></div>
+<footer><span><em>◆</em> 中央水晶 +180</span><span><em>●</em> 金币 +65</span><span>击败 +35</span><span>每格每回合 +1</span><div class="grow"></div><span>COLONY　/　V1.0</span></footer>
+</main>
+<dialog id="rules"><form method="dialog"><button class="close">✕</button></form><h2>群落争夺</h2>
+<p>每方带领 7 名成员，在同一张地图上同步行动。每回合各走一格或停留。120 回合后，累计积分最高的族群获胜，同分并列。</p>
+<h3>扩张领地</h3><p>独占一格就能染上己方颜色，离开后保留。多方共处时维持原色。每回合每格贡献 1 分。</p>
+<h3>围攻与复活</h3><p>每个成员看脚下和周围六格。若敌方某一族人数唯一最多，自己就被击败，对方得 35 分。各自出生地及周围六格内享受保护。阵亡后休息 5 回合，在基地复活。</p>
+<h3>争夺奖励</h3><p>独占有金币的格子得 65 分，中央水晶值 180 分。金币每次取走后隔 12 回合可再抢，水晶从第 10 回合起可抢，取走后间隔 20 回合。格内数字表示还需等待的回合数。</p>
+<button id="readme">查看代码接口 →</button></dialog>
+<dialog id="editor"><form method="dialog"><button class="close">✕</button></form><h2>接入 Agent</h2>
+<p>每方提交一份 JavaScript，最多 4096 字节。切换队伍可分别编辑。</p>
+<div class="buttons"><select id="num" aria-label="参赛数量"><option value="3">三方对战</option><option value="2">双人对战</option></select><div id="tabs"></div></div>
+<div class="buttons"><input id="name" maxlength="12" aria-label="队名"><button id="reset">恢复示例</button><label class="file">导入 .js<input type="file" id="file" accept=".js,.txt" hidden></label></div>
+<textarea spellcheck="false" id="code" aria-label="策略代码"></textarea>
+<div class="buttons"><span id="bytes"></span><div class="grow"></div><button id="run" class="accent">开始新比赛</button></div>
+<div id="problem" role="alert"></div>
+<details><summary>接口说明　act(s, b, m)</summary><p>返回 7 个动作编号，顺序对应己方 units。0 停留，1 右，2 右下，3 左下，4 左，5 左上，6 右上。撞边停留。</p>
+<p>s.me 是己方编号，s.turn 是已完成的回合数。s.teams[s.me].units 中每个成员有 at 格号、wait 复活等待。s.owner[格号] 为归属方，-1 为空白。s.prizes 含 at、wait、points。</p><p>b.next[格号][动作] 给出落点，b.near[格号] 含自身与邻格。m 是本局持久对象。每局独立执行，禁用 Date 和 Math.random。运行错误或超限将中止新比赛。</p></details>
+</dialog>
+<script>/*GAME*/</script></body></html>
