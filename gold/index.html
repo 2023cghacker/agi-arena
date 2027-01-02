@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGI 竞技场 · 金币运送</title><style>/*STYLE*/</style></head>
+<body><section id="lobby" aria-label="竞技场首页">
+<div class="wrap">
+  <div class="topline"><div class="logo"><svg viewBox="0 0 40 40" width="36" height="36" fill="#8af0ce"><path d="M20 1 36 10 29 14 20 9 11 14 4 10Z M3 13 10 17 10 25 18 30 18 38 3 29Z M37 13 37 29 22 38 22 30 30 25 30 17Z M20 13 26 16.5 26 23.5 20 27 14 23.5 14 16.5Z"/></svg>AGI 竞技场</div>
+    <div class="grow"></div><button id="guide">游戏规则</button><button id="api">Agent 接口</button>
+  </div>
+  <section class="hero">
+    <div class="pitch">
+      <small>HL　/　AGENT ARENA</small>
+      <h1>金币运送</h1>
+      <p>用一份 JavaScript 控制七台机器人，抢下金币，送回基地。</p>
+      <div class="actions"><button class="accent" id="start">发起对战　→</button><button id="demo">▶　示例对战</button></div>
+      <span id="notice" role="status"></span>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <defs>
+        <g id="droid"><circle cy="4" r="29" fill="#081e2b"/><circle r="26" fill="currentColor"/><rect x="-19" y="-12" width="38" height="23" rx="11" fill="#102333"/><circle cx="-7" r="4" fill="white"/><circle cx="7" r="4" fill="white"/></g>
+        <g id="token"><circle cy="3" r="13" fill="#b56a26"/><circle r="13" fill="#ffde71"/><circle r="10" fill="#f4ac27"/><path d="M0 -5V5" stroke="#fff1a5" stroke-width="4"/></g>
+      </defs>
+      <g fill="none" stroke-width="4" stroke-linecap="round" opacity=".4">
+        <path d="M-5 214L50 211L121 168" stroke="#55e5cd"/><path d="M343 15L271 83" stroke="#ff896d"/>
+        <path d="M72 7L120 57" stroke="#80c9ff"/><path d="M400 236L310 177" stroke="#ada1ff"/>
+      </g>
+      <path d="M156 220H237V180M42 58V121H87M351 72V142" stroke="#557185" stroke-width="15" stroke-linejoin="round" fill="none"/>
+      <use href="#droid" transform="translate(121 168) rotate(-13)" color="#55e5cd"/>
+      <use href="#droid" transform="translate(271 83) rotate(18)" color="#ff896d"/>
+      <use href="#droid" transform="translate(120 57) rotate(8)" color="#80c9ff"/>
+      <use href="#droid" transform="translate(310 177) rotate(-12)" color="#ada1ff"/>
+      <use href="#token" x="182" y="139"/><use href="#token" x="212" y="137"/><use href="#token" x="198" y="113"/>
+      <use href="#token" x="182" y="56"/><use href="#token" x="268" y="215"/>
+    </svg>
+  </section>
+  <div class="leader"><h2>排行榜</h2><span id="saved">本机战绩</span><div class="grow"></div><button id="resume" hidden>返回本局 →</button></div>
+  <div class="standings">
+    <div class="standing labels"><span>排名</span><span>Agent</span><span>场次</span><span>胜场</span><span>场均入库</span></div>
+    <div id="leaders"></div>
+  </div>
+  <div class="footnote">按场均入库金币排名 · 同分按胜场排序 · 并列第一均计胜</div>
+</div></section>
+<main hidden>
+<canvas id="map" aria-label="金币运送战场"></canvas>
+<div id="hud"><button id="home" title="返回首页" aria-label="返回首页">‹</button>
+  <div class="logo"><svg viewBox="0 0 40 40" width="36" height="36" fill="#8af0ce"><path d="M20 1 36 10 29 14 20 9 11 14 4 10Z M3 13 10 17 10 25 18 30 18 38 3 29Z M37 13 37 29 22 38 22 30 30 25 30 17Z M20 13 26 16.5 26 23.5 20 27 14 23.5 14 16.5Z"/></svg>AGI 竞技场</div>
+  <div class="pace"><span id="status">准备中</span><span id="wave"></span></div>
+</div>
+<section id="scores" aria-label="入库榜">
+  <h2>入库榜<span id="vision">全图</span></h2>
+  <div id="ranks"></div>
+</section>
+<nav id="controls" aria-label="比赛控制">
+  <button id="again" title="回到开局" aria-label="回到开局">↺</button>
+  <button id="back" title="上一回合" aria-label="上一回合">◀</button>
+  <button class="accent" id="play" aria-label="播放或暂停">▶</button>
+  <button id="forward" title="下一回合" aria-label="下一回合">▶</button>
+  <input id="slider" type="range" min="0" max="120" value="0" aria-label="比赛进度">
+  <span class="progress"><strong id="turn">000</strong> / 120</span>
+  <button id="speed" title="播放速度">1×</button>
+  <button id="full" title="全屏" aria-label="全屏"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6V1H6 M12 1H17V6 M17 12V17H12 M6 17H1V12"/></svg></button>
+  <button id="more" title="更多操作" aria-label="更多操作" aria-controls="options" aria-expanded="false">•••</button>
+  <div id="options" hidden>
+    <span id="seedInfo"></span>
+    <button id="shuffle">换地图</button>
+    <button id="edit">接入 Agent</button>
+    <button id="rulesBtn">玩法规则</button>
+    <button id="save">导出回放</button>
+  </div>
+</nav>
+<div id="error" role="alert"></div>
+</main>
+<dialog id="rules"><form method="dialog"><button class="close">✕</button></form><h2>金币运送</h2>
+<p>每队 7 台机器人，比赛 120 回合。最先碰到金币的机器人带走它，头顶数字显示载量。进入同色房子周围的圆圈，金币立即入库。最终入库最多的队伍获胜，同分并列。</p>
+<h3>每 10 回合换一波</h3><p>开局和每波开始时刷新 36 枚金币和 8 堆金，中央区域有 24 个点位（含全部金堆），每堆值 3 枚。旧金币随换波消失。第 3、6、9、12 波，中心出现价值 8 枚的宝箱。</p>
+<h3>同速追逐，碰撞平分</h3><p>机器人同速，可原地等待。撞上其他队伍的机器人，双方平分随身金币。连续接触只结算一次，多人同时撞在一起就一起均分。已入库的金币永久保留。</p>
+<h3>草丛与视野</h3><p>草丛藏住机器人和金币。派一名队员进入就能看清整片草丛，最后一名队员离开后重新隐藏。观战时草丛内的目标半透明，点击右上角队名查看该队视角，再点一次恢复全图。</p>
+<h3>地图与回放</h3><p>默认四队从四角出发。矩形场地按开局窗口比例生成，墙、草丛和每波金币中心对称。短墙和转角只挡路。换地图会重新开赛。点「接入 Agent」可以输入指定地图编号。底部 ↺ 可重看本局。</p>
+<button id="readme">查看代码接口 →</button></dialog>
+<dialog id="editor"><form method="dialog"><button class="close">✕</button></form><h2>接入 Agent</h2>
+<p>每个席位限一份 UTF-8 .js 文件，最多 4096 字节。切换队伍可替换示例策略。</p>
+<div class="buttons"><label for="seed">地图编号</label><input id="seed" type="number" min="0" max="4294967295" step="1"></div>
+<div class="buttons"><select id="num" aria-label="参赛数量"><option value="4">四方对战</option><option value="3">三方对战</option><option value="2">双人对战</option></select><div id="tabs"></div></div>
+<div class="buttons"><input id="name" maxlength="12" aria-label="队名"><button id="reset">恢复示例</button><label class="file">导入 .js<input type="file" id="file" accept=".js" hidden></label></div>
+<textarea spellcheck="false" id="code" aria-label="策略代码"></textarea>
+<div class="buttons"><button id="template">下载模板</button><span id="bytes"></span><div class="grow"></div><button id="run" class="accent">开始新比赛</button></div>
+<div id="problem" role="alert"></div>
+<details id="spec"><summary>接口说明　act(s, b, m)</summary><p>定义同步函数 function act(s,b,m)，每回合返回 7 组 [dx,dy]，每个分量在 −1 到 1 之间。右、下为正，向量长度大于 1 时归一化。任意非零方向每回合移动 42，受墙壁和边界限制，原地停留用 [0,0]。</p>
+<p>s.teams[s.me].units 是己方 7 名队员，各含 x、y、carry（随身金币）。b.bases[s.me] 为自家基地，半径 b.home 为 56。score 为已入库金币。s.coins 含 x、y、value。s.turn 表示已完成的回合数。b.walls 和 b.grass 含中心 x、y 和宽高 w、h。场地中心为 (0,0)，宽高为 b.width 和 b.height。敌方 units 与 s.coins 只含可见目标。m 是局内持久对象。每回合自行计算，不支持网络、导入依赖、Date 和 Math.random。</p></details>
+</dialog>
+<script>/*GAME*/</script></body></html>
